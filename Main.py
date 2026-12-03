@@ -1,9 +1,12 @@
 import bz2
+from pathlib import Path
+
 import numpy as np
 from sklearn.feature_extraction.text import CountVectorizer
 #
-file1 = "test.ft.txt.bz2"
+file1 = "Data/test.ft.txt.bz2"
 file2 = "train.ft.txt.bz2"
+
 
 # Optimalerweise Output in Variable speichern
 def get_labels_and_texts(file, n=12000):
@@ -19,12 +22,29 @@ def get_labels_and_texts(file, n=12000):
           return np.array(labels), texts
     return np.array(labels), texts
 
+# Testing whether the file exists and has been read properly, returning the labels and text.
+# The object being passes needs to be a filepath
+def test_output(file):
+    file_test = Path(file)
+    print(file_test.exists()) # Test if file exists
+    res_t = get_labels_and_texts(file)
+    print(res_t)
+
 # Vectorizer
-vectorizer = CountVectorizer(max_features=1000, lowercase=True)
-# separate fit and transform methods!!! fit_transform does both in one step
-#X = vectorizer.fit_transform(get_labels_and_texts(file))
+# TODO: Turn Steps below into function for easier use.
+def vectorize_text(file, n=12000):
+    vectorizer = CountVectorizer()
+    vectorizer = CountVectorizer(max_features=1000, lowercase=True)
+    labels, texts = get_labels_and_texts(file)
+    # separate fit and transform methods!!! fit_transform does both in one step
+    # X = vectorizer.fit_transform(texts)
+    X = vectorizer.fit(texts)
+    X1 = vectorizer.transform(texts)
+    res = vectorizer.get_feature_names_out()
+
+
+
 # Learn Vocab from Trainingfile only
-vectorizer.fit(file1)
-texts_vec = vectorizer.transform(file1)
-texts_vec2 = vectorizer.transform(file2)
+# texts_vec = vectorizer.transform(file1)
+# texts_vec2 = vectorizer.transform(file2)
 
