@@ -1,6 +1,6 @@
 # Exercise 7: Text Representation and Combatting Overfitting
 
-Deadline: 03.12.2025 23:59
+Deadline: 09.12.2026 23:59
 
 This is the seventh exercise, and it has two parts. The first part is about representing textual data in neural networks, and the second one is about overfitting.
 
