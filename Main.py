@@ -1,7 +1,7 @@
 import bz2
 import numpy as np
 from sklearn.feature_extraction.text import CountVectorizer
-
+#
 file1 = "test.ft.txt.bz2"
 file2 = "train.ft.txt.bz2"
 
